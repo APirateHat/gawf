@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dejgrmjw74riw"]
+
+[ext_resource type="Texture2D" uid="uid://djdnqoqc8typu" path="res://icon.svg" id="1_7s4qf"]
+[ext_resource type="Script" uid="uid://xunjgk322k5j" path="res://scripts/ball.gd" id="1_cxlvu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_41u45"]
+radius = 18.0278
+
+[node name="Ball" type="CharacterBody2D"]
+modulate = Color(1, 0, 1, 1)
+script = ExtResource("1_cxlvu")
+
+[node name="Icon" type="Sprite2D" parent="."]
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("1_7s4qf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_41u45")

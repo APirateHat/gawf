@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3 uid="uid://cjvuv6hptm03w"]
+
+[ext_resource type="Script" uid="uid://dxtlggxhnlpup" path="res://scripts/ball_rigidbody.gd" id="1_d670f"]
+[ext_resource type="Texture2D" uid="uid://djrqocyfw728g" path="res://graphics/ball.svg" id="2_d670f"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d670f"]
+bounce = 0.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_35mjo"]
+radius = 11.1803
+
+[sub_resource type="Curve" id="Curve_d670f"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_d670f"]
+colors = PackedColorArray(0.866667, 0.721569, 0.345098, 1, 0.866667, 0.721569, 0.345098, 0)
+
+[node name="Ball" type="RigidBody2D"]
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_d670f")
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+angular_damp = 25.0
+script = ExtResource("1_d670f")
+
+[node name="Icon" type="Sprite2D" parent="."]
+scale = Vector2(0.250805, 0.250805)
+texture = ExtResource("2_d670f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_35mjo")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(0, 11)
+emitting = false
+amount = 10
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+randomness = 0.32
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(0, -1)
+spread = 75.0
+initial_velocity_min = 252.53
+initial_velocity_max = 252.53
+scale_amount_min = 10.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_d670f")
+color = Color(1, 0.85098, 0.207843, 1)
+color_ramp = SubResource("Gradient_d670f")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,504 @@
+[gd_scene load_steps=18 format=4 uid="uid://caos27m62r5pt"]
+
+[ext_resource type="FontFile" uid="uid://ucl620vt3yyh" path="res://themes/fonts/Hey Comic.ttf" id="1_c0nug"]
+[ext_resource type="Script" uid="uid://b8284biwsjpcj" path="res://scenes/ui/scoretable.gd" id="2_1305n"]
+[ext_resource type="TileSet" uid="uid://b728vcbqcj7xx" path="res://tileset.tres" id="3_8abkp"]
+[ext_resource type="PackedScene" uid="uid://c86ru5dvkrg6i" path="res://scenes/flag.tscn" id="4_8prbt"]
+[ext_resource type="StyleBox" uid="uid://chckrcmgcgp76" path="res://themes/scoretable_background_panel_stylebox.tres" id="5_42qpk"]
+[ext_resource type="StyleBox" uid="uid://bila4u7pcqih1" path="res://themes/scoretable_style_box_flat.tres" id="6_l1wxd"]
+[ext_resource type="AudioStream" uid="uid://bl2o84s5jbq40" path="res://audio/is_this_golf.wav" id="7_tp2kc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6uiag"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6uiag"]
+bg_color = Color(0.990108, 0.657243, 0.428838, 1)
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.984252, 0.607164, 0.337071, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 10.0
+expand_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6frv1"]
+bg_color = Color(0.890196, 0.47451, 0.113725, 1)
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.657206, 0.337103, 0.0400609, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 10.0
+expand_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ewn8"]
+bg_color = Color(0.662785, 0.340206, 0.0409854, 1)
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.497938, 0.249174, 0.020843, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 10.0
+expand_margin_right = 10.0
+
+[sub_resource type="Theme" id="Theme_6uiag"]
+default_font = ExtResource("1_c0nug")
+default_font_size = 30
+Button/styles/focus = SubResource("StyleBoxEmpty_6uiag")
+Button/styles/hover = SubResource("StyleBoxFlat_6uiag")
+Button/styles/normal = SubResource("StyleBoxFlat_6frv1")
+Button/styles/pressed = SubResource("StyleBoxFlat_3ewn8")
+
+[sub_resource type="Gradient" id="Gradient_t3b3r"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6uiag"]
+gradient = SubResource("Gradient_t3b3r")
+fill_from = Vector2(0.6, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21i10"]
+bg_color = Color(0.160671, 0.45684, 2.88785e-07, 1)
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.102661, 0.317557, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrpmx"]
+bg_color = Color(0.604894, 0.206559, 0.339328, 1)
+expand_margin_left = 15.0
+expand_margin_right = 15.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_c0nug"]
+font = ExtResource("1_c0nug")
+font_size = 206
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(5, 1)
+
+[node name="Scoretable" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_6uiag")
+script = ExtResource("2_1305n")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.733333)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+z_index = -1
+tile_map_data = PackedByteArray("AAAAAAkAAwABAAAAAAABAAkAAwABAAAAAAACAAkAAwABAAAAAAADAAkAAwABAAAAAAAEAAkAAwABAAAAAAAFAAkAAwABAAAAAAAGAAkAAwABAAAAAAAHAAkAAwABAAAAAAAIAAkAAwABAAAAAAAJAAkAAwABAAAAAAAKAAkAAwABAAAAAAALAAkAAwABAAAAAAAMAAkAAwABAAAAAAANAAkAAwABAAAAAAAOAAkAAwABAAAAAAAPAAkAAwABAAAAAAAQAAkAAwABAAAAAAARAAkAAwABAAAAAAAAAAgAAwABAAAAAAABAAgAAwABAAAAAAACAAgAAwABAAAAAAADAAgAAwACAAEAAAAEAAgAAwACAAEAAAAFAAgAAwABAAAAAAAGAAgAAwABAAAAAAAHAAgAAwABAAAAAAAIAAgAAwABAAAAAAAJAAgAAwABAAAAAAAKAAgAAwABAAAAAAALAAgAAwABAAAAAAAMAAgAAwABAAAAAAANAAgAAwABAAEAAAAOAAgAAwABAAAAAAAPAAgAAwABAAAAAAAQAAgAAwABAAAAAAARAAgAAwABAAAAAAAPAAcAAwACAAEAAAAQAAcAAwACAAEAAAARAAcAAwACAAEAAAABAAcAAwADAAAAAAAAAAcAAwABAAAAAAACAAcAAwABAAAAAAADAAcAAwACAAAAAAAEAAcAAwACAAAAAAAFAAcAAwACAAAAAAAGAAcAAwACAAAAAAAHAAcAAwACAAAAAAAIAAcAAwACAAAAAAAJAAcAAwACAAAAAAAKAAcAAwACAAAAAAALAAcAAwACAAAAAAAMAAcAAwACAAAAAAANAAcAAwACAAAAAAAOAAcAAwACAAAAAAAOAAYAAwACAAAAAAAPAAYAAwACAAAAAAAQAAYAAwACAAAAAAARAAYAAwACAAAAAAARAAUAAwACAAAAAAARAAQAAwACAAAAAAARAAMAAwACAAAAAAARAAIAAwACAAAAAAARAAEAAwACAAAAAAARAAAAAwACAAAAAAAQAAAAAwACAAAAAAAPAAAAAwACAAAAAAAOAAAAAwACAAAAAAANAAAAAwACAAAAAAAMAAAAAwACAAAAAAALAAAAAwACAAAAAAAKAAAAAwACAAAAAAAJAAAAAwACAAAAAAAIAAAAAwACAAAAAAAHAAAAAwACAAAAAAAGAAAAAwACAAAAAAAFAAAAAwACAAAAAAAEAAAAAwACAAAAAAADAAAAAwACAAAAAAACAAAAAwACAAAAAAABAAAAAwACAAAAAAAAAAAAAwACAAAAAAAAAAEAAwACAAAAAAAAAAIAAwACAAAAAAAAAAMAAwACAAAAAAAAAAQAAwACAAAAAAAAAAUAAwACAAAAAAAAAAYAAwACAAAAAAABAAYAAwACAAAAAAACAAYAAwACAAAAAAADAAYAAwACAAAAAAAEAAYAAwACAAAAAAAFAAYAAwACAAAAAAAGAAYAAwACAAAAAAAHAAYAAwACAAAAAAAIAAYAAwACAAAAAAAJAAYAAwACAAAAAAAKAAYAAwACAAAAAAALAAYAAwACAAAAAAAMAAYAAwACAAAAAAANAAYAAwACAAAAAAAEAAUAAwACAAAAAAADAAUAAwACAAAAAAACAAUAAwACAAAAAAABAAUAAwACAAAAAAAFAAUAAwACAAAAAAAGAAUAAwACAAAAAAAHAAUAAwACAAAAAAAIAAUAAwACAAAAAAAJAAUAAwACAAAAAAAKAAUAAwACAAAAAAALAAUAAwACAAAAAAAMAAUAAwACAAAAAAANAAUAAwACAAAAAAAOAAUAAwACAAAAAAAPAAUAAwACAAAAAAAQAAUAAwACAAAAAAAQAAQAAwACAAAAAAAPAAQAAwACAAAAAAAOAAQAAwACAAAAAAANAAQAAwACAAAAAAAMAAQAAwACAAAAAAALAAQAAwACAAAAAAAKAAQAAwACAAAAAAAJAAQAAwACAAAAAAAIAAQAAwACAAAAAAAHAAQAAwACAAAAAAAGAAQAAwACAAAAAAAFAAQAAwACAAAAAAAEAAQAAwACAAAAAAADAAQAAwACAAAAAAACAAQAAwACAAAAAAABAAQAAwACAAAAAAAHAAMAAwACAAAAAAAIAAMAAwACAAAAAAAJAAMAAwACAAAAAAAKAAMAAwACAAAAAAALAAMAAwACAAAAAAAMAAMAAwACAAAAAAANAAMAAwACAAAAAAAOAAMAAwACAAAAAAAPAAMAAwACAAAAAAAQAAMAAwACAAAAAAAGAAMAAwACAAAAAAAFAAMAAwACAAAAAAAEAAMAAwACAAAAAAADAAMAAwACAAAAAAACAAMAAwACAAAAAAABAAMAAwACAAAAAAABAAIAAwACAAAAAAACAAIAAwACAAAAAAADAAIAAwACAAAAAAAEAAEAAwACAAAAAAAFAAEAAwACAAAAAAAGAAEAAwACAAAAAAAHAAEAAwACAAAAAAAIAAEAAwACAAAAAAAJAAIAAwACAAAAAAAKAAIAAwACAAAAAAALAAIAAwACAAAAAAAMAAIAAwACAAAAAAANAAIAAwACAAAAAAAOAAIAAwACAAAAAAAPAAIAAwACAAAAAAAQAAIAAwACAAAAAAAIAAIAAwACAAAAAAAHAAIAAwACAAAAAAAGAAIAAwACAAAAAAAFAAIAAwACAAAAAAAEAAIAAwACAAAAAAACAAEAAwACAAAAAAABAAEAAwACAAAAAAADAAEAAwACAAAAAAAJAAEAAwACAAAAAAAKAAEAAwACAAAAAAALAAEAAwACAAAAAAAMAAEAAwACAAAAAAANAAEAAwACAAAAAAAOAAEAAwACAAAAAAAPAAEAAwACAAAAAAAQAAEAAwACAAAAAAAAAAoAAwAAAAAAAAABAAoAAwAAAAAAAAACAAoAAwAAAAAAAAADAAoAAwAAAAAAAAAEAAoAAwAAAAAAAAAFAAoAAwAAAAAAAAAGAAoAAwAAAAAAAAAHAAoAAwAAAAAAAAAIAAoAAwAAAAAAAAAJAAoAAwAAAAAAAAAKAAoAAwAAAAAAAAALAAoAAwAAAAAAAAAMAAoAAwAAAAAAAAANAAoAAwAAAAAAAAAOAAoAAwAAAAAAAAAPAAoAAwAAAAAAAAAQAAoAAwAAAAAAAAARAAoAAwAAAAAAAAA=")
+tile_set = ExtResource("3_8abkp")
+
+[node name="Flag" parent="TileMapLayer" instance=ExtResource("4_8prbt")]
+position = Vector2(863, 543)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_6uiag")
+metadata/_edit_lock_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.5
+offset_top = -157.5
+offset_right = 95.5
+offset_bottom = 157.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_21i10")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("5_42qpk")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("6_l1wxd")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+text = "Course"
+
+[node name="PanelContainer1" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer1"]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer2"]
+layout_mode = 2
+text = "2"
+horizontal_alignment = 1
+
+[node name="PanelContainer3" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer3"]
+layout_mode = 2
+text = "3"
+horizontal_alignment = 1
+
+[node name="PanelContainer4" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer4"]
+layout_mode = 2
+text = "4"
+horizontal_alignment = 1
+
+[node name="PanelContainer5" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer5"]
+layout_mode = 2
+text = "5"
+horizontal_alignment = 1
+
+[node name="PanelContainer6" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer6"]
+layout_mode = 2
+text = "6"
+horizontal_alignment = 1
+
+[node name="PanelContainer7" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer7"]
+layout_mode = 2
+text = "7"
+horizontal_alignment = 1
+
+[node name="PanelContainer8" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer8"]
+layout_mode = 2
+text = "8"
+horizontal_alignment = 1
+
+[node name="PanelContainer9" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer9"]
+layout_mode = 2
+text = "9"
+horizontal_alignment = 1
+
+[node name="PanelContainer3" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("5_42qpk")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("6_l1wxd")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+text = "Par"
+
+[node name="PanelContainer1" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer/PanelContainer1"]
+layout_mode = 2
+text = "2"
+horizontal_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer/PanelContainer2"]
+layout_mode = 2
+text = "3"
+horizontal_alignment = 1
+
+[node name="PanelContainer3" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer/PanelContainer3"]
+layout_mode = 2
+text = "3"
+horizontal_alignment = 1
+
+[node name="PanelContainer4" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer/PanelContainer4"]
+layout_mode = 2
+text = "3"
+horizontal_alignment = 1
+
+[node name="PanelContainer5" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer/PanelContainer5"]
+layout_mode = 2
+text = "4"
+horizontal_alignment = 1
+
+[node name="PanelContainer6" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer/PanelContainer6"]
+layout_mode = 2
+text = "2"
+horizontal_alignment = 1
+
+[node name="PanelContainer7" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer/PanelContainer7"]
+layout_mode = 2
+text = "3"
+horizontal_alignment = 1
+
+[node name="PanelContainer8" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer/PanelContainer8"]
+layout_mode = 2
+text = "4"
+horizontal_alignment = 1
+
+[node name="PanelContainer9" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer/PanelContainer9"]
+layout_mode = 2
+text = "5"
+horizontal_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("5_42qpk")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Scoreboard" type="VBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard"]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("6_l1wxd")
+
+[node name="HeaderLabel" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard/PanelContainer"]
+layout_mode = 2
+text = "Score"
+
+[node name="PanelContainer2" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard/PanelContainer2"]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="PanelContainer3" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard/PanelContainer3"]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="PanelContainer4" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard/PanelContainer4"]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="PanelContainer5" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard/PanelContainer5"]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="PanelContainer6" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard/PanelContainer6"]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="PanelContainer7" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard/PanelContainer7"]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="PanelContainer8" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard/PanelContainer8"]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="PanelContainer9" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard/PanelContainer9"]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="PanelContainer10" type="PanelContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lrpmx")
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard/PanelContainer10"]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer/Scoreboard"]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -85.0
+offset_top = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 50
+
+[node name="ButtonRetry" type="Button" parent="CenterContainer/MarginContainer"]
+visible = false
+layout_mode = 2
+text = "Retry"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_tp2kc")
+volume_db = -80.0
+autoplay = true
+
+[node name="CenterContainer2" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -202.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CenterContainer2"]
+layout_mode = 2
+text = "GAWF!"
+label_settings = SubResource("LabelSettings_c0nug")
+
+[connection signal="pressed" from="CenterContainer/MarginContainer/ButtonRetry" to="." method="_on_button_retry_pressed"]

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="121.51745mm"
+   height="122.73637mm"
+   viewBox="0 0 121.51745 122.73637"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
+   sodipodi:docname="gawf.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.51717104"
+     inkscape:cx="-2581.351"
+     inkscape:cy="-2069.9148"
+     inkscape:window-width="1920"
+     inkscape:window-height="1017"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(807.05788,670.14561)">
+    <circle
+       style="fill:#faa601;fill-opacity:1;stroke:none;stroke-width:2.25724;stroke-linecap:round;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="path40"
+       cx="-745.39734"
+       cy="-607.26611"
+       r="59.856892" />
+    <path
+       id="path38"
+       style="fill:#feba35;fill-opacity:1;stroke:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m -807.0579,-612.98863 57.15724,10e-6 v -57.15672 a 57.157124,57.157124 0 0 0 -57.15724,57.15671 z" />
+    <path
+       id="path43"
+       style="fill:#bf7d00;fill-opacity:1;stroke:none;stroke-width:1.159;stroke-linecap:round;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m -784.98933,-646.88935 c -0.37292,0.37292 -0.60306,0.88879 -0.60306,1.46029 v 18.46278 c -10e-6,1.143 0.92017,2.06318 2.06318,2.06318 l 4.12064,1.8e-4 c 1.14301,-10e-6 2.06319,-0.92018 2.06319,-2.06318 v -7.65746 l 12.66823,12.66823 c 1.04141,1.04142 2.71819,1.0416 3.7596,1.8e-4 l 2.07185,-2.07185 c 1.04142,-1.04141 1.04141,-2.71836 0,-3.75977 l -11.45864,-11.45864 h 5.61351 c 1.14299,0 2.06317,-0.92018 2.06318,-2.06318 l -10e-6,-4.12047 c 10e-6,-1.143 -0.92017,-2.06318 -2.06318,-2.06318 l -14.71703,-1.8e-4 h -5.8e-4 l -3.74817,1.7e-4 h -0.37248 c -0.5715,0 -1.08719,0.22998 -1.46011,0.6029 z" />
+    <path
+       id="path46"
+       style="fill:#feba35;fill-opacity:1;stroke:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m -743.49198,-670.1456 -10e-6,57.15724 h 57.15672 a 57.157124,57.157124 0 0 0 -57.15671,-57.15724 z" />
+    <path
+       id="path47"
+       style="fill:#bf7d00;fill-opacity:1;stroke:none;stroke-width:1.159;stroke-linecap:round;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m -712.27682,-648.07703 c -0.37292,-0.37292 -0.88879,-0.60306 -1.46029,-0.60306 h -18.46278 c -1.143,-1e-5 -2.06318,0.92017 -2.06318,2.06318 l -1.8e-4,4.12064 c 10e-6,1.14301 0.92018,2.06319 2.06318,2.06319 h 7.65746 l -12.66823,12.66823 c -1.04142,1.04141 -1.0416,2.71819 -1.8e-4,3.7596 l 2.07185,2.07185 c 1.04141,1.04142 2.71836,1.04141 3.75977,0 l 11.45864,-11.45864 v 5.61351 c 0,1.14299 0.92018,2.06317 2.06318,2.06318 l 4.12047,-1e-5 c 1.143,1e-5 2.06318,-0.92017 2.06318,-2.06318 l 1.8e-4,-14.71703 v -5.8e-4 l -1.7e-4,-3.74817 v -0.37248 c 0,-0.5715 -0.22998,-1.08719 -0.6029,-1.46011 z" />
+    <path
+       id="path48"
+       style="fill:#feba35;fill-opacity:1;stroke:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m -686.33501,-609.4841 -57.15724,-10e-6 v 57.15672 a 57.157124,57.157124 0 0 0 57.15724,-57.15671 z" />
+    <path
+       id="path49"
+       style="fill:#bf7d00;fill-opacity:1;stroke:none;stroke-width:1.159;stroke-linecap:round;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m -708.40359,-577.11817 c 0.37293,-0.37291 0.60307,-0.88878 0.60307,-1.46029 v -18.46277 c 0,-1.143 -0.92017,-2.06319 -2.06318,-2.06318 l -4.12065,-1.9e-4 c -1.143,10e-6 -2.06319,0.92019 -2.06319,2.06319 l 10e-6,7.65746 -12.66824,-12.66823 c -1.0414,-1.04142 -2.71818,-1.04161 -3.75959,-1.8e-4 l -2.07185,2.07185 c -1.04142,1.0414 -1.04141,2.71836 0,3.75977 l 11.45864,11.45864 -5.61351,-10e-6 c -1.143,10e-6 -2.06317,0.92018 -2.06318,2.06318 v 4.12047 c -10e-6,1.143 0.92018,2.06318 2.06319,2.06318 l 14.71702,1.8e-4 h 5.8e-4 l 3.74818,-1.6e-4 0.37248,-10e-6 c 0.57149,10e-6 1.08718,-0.23002 1.46011,-0.6029 z" />
+    <path
+       id="path50"
+       style="fill:#feba35;fill-opacity:1;stroke:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m -749.90093,-552.32713 10e-6,-57.15724 h -57.15672 a 57.157124,57.157124 0 0 0 57.15671,57.15724 z" />
+    <path
+       id="path51"
+       style="fill:#bf7d00;fill-opacity:1;stroke:none;stroke-width:1.159;stroke-linecap:round;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m -783.16248,-574.39571 c 0.37291,0.37293 0.88878,0.60307 1.46029,0.60307 h 18.46277 c 1.143,0 2.06319,-0.92017 2.06318,-2.06318 l 1.9e-4,-4.12065 c -10e-6,-1.143 -0.92019,-2.06319 -2.06319,-2.06319 l -7.65746,10e-6 12.66823,-12.66824 c 1.04142,-1.0414 1.04161,-2.71818 1.8e-4,-3.75959 l -2.07185,-2.07185 c -1.0414,-1.04142 -2.71836,-1.04141 -3.75977,0 l -11.45864,11.45864 10e-6,-5.61351 c -10e-6,-1.143 -0.92018,-2.06317 -2.06318,-2.06318 h -4.12047 c -1.143,-10e-6 -2.06318,0.92018 -2.06318,2.06319 l -1.8e-4,14.71702 v 5.8e-4 l 1.6e-4,3.74818 10e-6,0.37248 c -10e-6,0.57149 0.23002,1.08718 0.6029,1.46011 z" />
+  </g>
+</svg>

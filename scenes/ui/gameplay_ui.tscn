@@ -1,0 +1,187 @@
+[gd_scene load_steps=9 format=3 uid="uid://ccti168mlq78m"]
+
+[ext_resource type="Script" uid="uid://bwsh84sw3t78n" path="res://scripts/gameplay_ui.gd" id="1_pygfh"]
+[ext_resource type="Texture2D" uid="uid://bibismbvffhd2" path="res://graphics/ui/wind.svg" id="2_gwdo8"]
+[ext_resource type="PackedScene" uid="uid://cont1gtkbyggu" path="res://scenes/ui/direction_wheel.tscn" id="2_xarm8"]
+[ext_resource type="PackedScene" uid="uid://b4f40b2vfei4s" path="res://scenes/ui/power.tscn" id="3_soafi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soafi"]
+bg_color = Color(0.901331, 0.891022, 0.857289, 1)
+border_width_top = 8
+border_color = Color(0.901961, 0.890196, 0.858824, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+expand_margin_left = 25.0
+expand_margin_top = 5.0
+expand_margin_right = 25.0
+expand_margin_bottom = 25.0
+
+[sub_resource type="Theme" id="Theme_gwdo8"]
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_soafi")
+
+[sub_resource type="Gradient" id="Gradient_xarm8"]
+offsets = PackedFloat32Array(0, 0.902597)
+colors = PackedColorArray(0.0980392, 0.0980392, 0.0980392, 0.803922, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soafi"]
+gradient = SubResource("Gradient_xarm8")
+fill_from = Vector2(0.6, 1)
+fill_to = Vector2(0.5, 0)
+
+[node name="GameplayUI" type="Control" node_paths=PackedStringArray("wind_icons")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_gwdo8")
+script = ExtResource("1_pygfh")
+wind_icons = [NodePath("CenterContainer2/PanelContainer/HBoxContainer/HBoxContainer/VBoxContainer/TextureRect"), NodePath("CenterContainer2/PanelContainer/HBoxContainer/HBoxContainer/VBoxContainer/TextureRect2"), NodePath("CenterContainer2/PanelContainer/HBoxContainer/HBoxContainer/VBoxContainer/TextureRect3")]
+
+[node name="ClubSelection" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -74.0
+offset_right = 74.0
+offset_bottom = 58.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ClubSelection"]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ClubSelection/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ClubSelection/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Club:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ClubSelection/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ButtonPrevious" type="Button" parent="ClubSelection/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "<"
+
+[node name="Label" type="Label" parent="ClubSelection/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Selected Club"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonNext" type="Button" parent="ClubSelection/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = ">"
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -26.5
+offset_top = -66.0
+offset_right = 26.5
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+visible = false
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="DirectionButtonContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer/CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Left" type="Button" parent="CenterContainer/VBoxContainer/CenterContainer/DirectionButtonContainer"]
+layout_mode = 2
+text = "<"
+
+[node name="Right" type="Button" parent="CenterContainer/VBoxContainer/CenterContainer/DirectionButtonContainer"]
+layout_mode = 2
+text = ">"
+
+[node name="ButtonShoot" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Shoot"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -133.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_soafi")
+
+[node name="CenterContainer2" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -576.0
+offset_top = -141.0
+offset_right = 576.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer2"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer2/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer2/PanelContainer/HBoxContainer"]
+layout_mode = 2
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer2/PanelContainer/HBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer2/PanelContainer/HBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_gwdo8")
+
+[node name="TextureRect2" type="TextureRect" parent="CenterContainer2/PanelContainer/HBoxContainer/HBoxContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_gwdo8")
+
+[node name="TextureRect3" type="TextureRect" parent="CenterContainer2/PanelContainer/HBoxContainer/HBoxContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_gwdo8")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer2/PanelContainer/HBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="DirectionWheel" parent="CenterContainer2/PanelContainer/HBoxContainer/HBoxContainer/MarginContainer" instance=ExtResource("2_xarm8")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Power" parent="CenterContainer2/PanelContainer/HBoxContainer" instance=ExtResource("3_soafi")]
+layout_mode = 2
+
+[connection signal="pressed" from="ClubSelection/MarginContainer/VBoxContainer/HBoxContainer/ButtonNext" to="." method="_on_button_next_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonShoot" to="." method="_on_button_shoot_pressed"]
